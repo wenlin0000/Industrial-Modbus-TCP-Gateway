@@ -1,0 +1,47 @@
+﻿{
+  "SystemSettings": {
+    "PollingIntervalMs": 1000,
+    "ReconnectDelayMs": 5000
+  },
+  "Devices": [
+    {
+      "DeviceId": "ICDT_Sim_PLC1",
+      "Brand": "ICDT",
+      "Model": "TcpServerSim",
+      "IpAddress": "127.0.0.1",
+      "Port": 5020,
+      "SlaveId": 1,
+      "TimeoutMs": 1500,
+      "ProtocolSettings": {
+        "IsOneBasedAddress": false,
+        "HoldingRegisterOffset": 0,
+        "CoilOffset": 0,
+        "ByteOrder": "ABCD"
+      },
+      "Tags": [
+        {
+          "TagName": "Motor_Speed_RPM",
+          "Description": "模擬轉速 (對應 UID 1 的 Reg 0)",
+          "RegisterType": "HoldingRegister",
+          "RawAddress": 0,
+          "DataType": "Int16",
+          "Scale": 1.0,
+          "Offset": 0.0,
+          "Access": "ReadWrite",
+          "TargetAddress": 0
+        },
+        {
+          "TagName": "Boiler_Temp_C",
+          "Description": "模擬溫度 (對應 UID 1 的 Reg 1，縮小10倍)",
+          "RegisterType": "HoldingRegister",
+          "RawAddress": 1,
+          "DataType": "Int16",
+          "Scale": 0.1,
+          "Offset": 0.0,
+          "Access": "ReadOnly",
+          "TargetAddress": 2
+        }
+      ]
+    }
+  ]
+}
