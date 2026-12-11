@@ -64,7 +64,19 @@ namespace Modbus
             // 2. 啟動對上層 SCADA 的虛擬 Modbus Server
             _virtualPlc = new VirtualPlcServer(port: 502, slaveId: 1);
             // 這一行就是「事件接線」，負責把 VirtualPlcServer 的事件連接到 ForwardWriteToPlcAsync
-            _virtualPlc.OnExternalRegisterWritten += (addr, val) => ForwardWriteToPlcAsync(config, addr, val); _virtualPlc.Start();
+            // 加上 try-catch 確保寫入失敗時會印出錯誤原因
+            _virtualPlc.OnExternalRegisterWritten += async (addr, val) =>
+            {
+                try
+                {
+                    await ForwardWriteToPlcAsync(config, addr, val);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError($"[控制下發失敗] 位址 {addr} 寫入異常: {ex.Message}");
+                }
+            };
+            _virtualPlc.Start();
 
             // 3. 為每一台實體 PLC 啟動獨立的非同步採集任務 (互不干擾)
             var deviceTasks = config.Devices.Select(device =>
